@@ -1,0 +1,41 @@
+{
+  "SQLI": [
+    "(?i)(\\bUNION\\b\\s+\\bSELECT\\b)",
+    "(?i)(\\bOR\\b\\s+['\"]?1['\"]?=['\"]?1)",
+    "(?i)(--|#|/\\*)",
+    "(?i)(\\bDROP\\b\\s+\\bTABLE\\b)",
+    "(?i)(\\bINFORMATION_SCHEMA\\b)"
+  ],
+  "XSS": [
+    "(?i)<script[^>]*>",
+    "(?i)onerror\\s*=",
+    "(?i)javascript:",
+    "(?i)<img[^>]+on\\w+\\s*=",
+    "(?i)<svg[^>]+on\\w+\\s*="
+  ],
+  "LFI": [
+    "(?i)(\\.\\./|\\.\\.\\\\)",
+    "(?i)/etc/passwd",
+    "(?i)boot\\.ini",
+    "(?i)windows/system32"
+  ],
+  "RFI": [
+    "(?i)(https?|ftp)://[^\\s]+\\.(php|txt|jsp|asp)",
+    "(?i)(\\binclude\\b|\\brequire\\b).*(https?|ftp)://",
+    "(?i)php://input"
+  ],
+  "SSRF": [
+    "(?i)169\\.254\\.169\\.254",
+    "(?i)localhost[:/]",
+    "(?i)127\\.0\\.0\\.1",
+    "(?i)(file|gopher|dict)://",
+    "(?i)metadata/instance"
+  ],
+  "RCE": [
+    "(?i)(;|&&|\\|\\|)\\s*(cat|ls|whoami|id|bash|sh|cmd|powershell)",
+    "(?i)`[^`]+`",
+    "(?i)\\$\\(([^)]+)\\)",
+    "(?i)(\\bexec\\b|\\bsystem\\b|\\bpopen\\b)\\s*\\(",
+    "(?i)(\\bchmod\\b|\\bwget\\b|\\bcurl\\b)"
+  ]
+}
